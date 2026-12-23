@@ -108,6 +108,17 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .err{color:var(--bad);font-size:14px;margin:6px 0 0}
 .g4{grid-template-columns:minmax(0,2fr) minmax(0,1fr) 110px}@media(max-width:720px){.g4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g4>:first-child{grid-column:1/-1}}
 .cv{display:block;font-size:12px;color:var(--mut);font-weight:400;line-height:1.3}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px;text-align:center}
+.calg i{font-style:normal;font-size:12px;color:var(--mut);padding:2px 0}
+.calg span{position:relative;min-height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;background:var(--card2);font-size:14px;font-variant-numeric:tabular-nums}
+.calg span:empty{background:none}
+.calg small{font-size:10px;color:var(--mut);line-height:1}
+.calg .past{color:var(--mut)}.calg .stop{opacity:.35}
+.calg .td{outline:2px solid var(--acc);color:var(--ink);font-weight:700}
+.calg .pd,.sw.pd{background:rgba(76,195,138,.25)}.calg .du,.sw.du{background:rgba(245,183,66,.28)}.calg .od,.sw.od{background:rgba(255,90,90,.3)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--card2)}.sw.td{outline:2px solid var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin-top:10px}
+@media(max-width:520px){.cal .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.calg span{min-height:34px;font-size:13px}}
 button[disabled]{opacity:.4;cursor:default}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -170,7 +181,7 @@ const isOpen=p=>(p.pkg||'1')==='1';
 const months=p=>isOpen(p)?Math.max(1,startedTo(p,p.end||today())):Math.max(1,num(p.months)||1);
 /* bugun loyihaning nechanchi oyi (0 = hozir faol oy yo'q) */
 function monthNow(p){if(!p.start||(p.end&&p.end<today()))return 0;const m=startedTo(p,today());return m>=1&&m<=eff(p)?m:0}
-const daysLeft=(p,m)=>dayDiff(addM(p.start,m),today());
+const daysLeft=(p,m)=>Math.max(0,dayDiff(addM(p.start,m),today())-1);
 const MFULL=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
 function startedTo(p,upTo){if(!p.start)return 0;const up=pd(upTo);let n=0;while(n<600&&pd(addM(p.start,n))<=up)n++;return n}
 function eff(p){return p.end?Math.min(months(p),startedTo(p,p.end)):months(p)}
@@ -249,6 +260,7 @@ function home(){
   return `<button class="pc" data-act="open" data-p="${esc(p.id)}"><div class="ph" style="justify-content:space-between;align-items:flex-start">${avatar(p)}<span class="pill ${sc}">${esc(st)}</span></div><div class="nm" style="margin-top:12px;font-size:17px;line-height:1.3">${esc(p.name)}</div><div class="cl">${esc(T(p).n)}${p.client?' · '+esc(p.client):''}</div>
   <div class="row"><span class="mut">${isOpen(p)?'Oylik (muddatsiz)':esc(PKGS[p.pkg])+' kelishuv'}</span><span style="text-align:right">${dual(p.fee,p.cur)}</span></div>
   ${m?`<div class="row"><span class="mut">${m}-oy · tugashiga</span><b>${daysLeft(p,m)} kun</b></div>
+  <div class="prog" style="margin-top:6px;height:4px"><i style="width:${Math.max(0,Math.min(100,(1-daysLeft(p,m)/Math.max(1,dayDiff(addM(p.start,m),addM(p.start,m-1))))*100))}%;background:var(--mut)"></i></div>
   <div class="row"><span class="mut">Bu oy olingan</span><span>${fmt(r,p.cur)} / ${fmt(c,p.cur)}</span></div>
   <div class="row"><span class="mut">Bu oy sof foyda</span><b style="color:var(--acc)">${fmt(r-monthExp(p,m),p.cur)}</b></div>`:`<div class="row"><span class="mut">Bu oy faol emas</span><span></span></div>`}
   <div class="prog"><i style="width:${c?Math.min(100,r/c*100):0}%"></i></div>
@@ -316,13 +328,40 @@ function tabHisobot(p){
  <label for="note" style="margin-top:14px">Oy xulosasi (hisobotga qo'shiladi)</label><textarea id="note" placeholder="Natijalar, xulosalar, keyingi oyga takliflar…">${esc((p.notes||{})[selM]||'')}</textarea>
  <div class="rep">${report(p,selM).html}</div>`}
 
+/* ---------- kalendar: real kunlar asosida ---------- */
+let calM=0;
+function calCard(p){
+ if(!p.start)return'';
+ const nowM=monthNow(p)||Math.max(1,Math.min(eff(p),startedTo(p,today())));
+ const m=Math.max(1,Math.min(calM||nowM,Math.max(eff(p),1)));
+ const a=addM(p.start,m-1),bEx=addM(p.start,m),b=addD(bEx,-1);const tot=dayDiff(bEx,a);
+ const t=today();const passed=Math.max(0,Math.min(tot,dayDiff(t,a)+1));const left=t<a?tot:Math.max(0,tot-passed);
+ const isCur=t>=a&&t<=b&&!(p.end&&p.end<t);
+ const pl=pays(p).filter(x=>x.m===m);const dues={};pl.forEach(x=>{(dues[x.due]=dues[x.due]||[]).push(x)});
+ const fee=num(p.fee),daily=tot?fee/tot:0;
+ const cells=[];const d0=pd(a);const pad0=(d0.getDay()+6)%7;for(let i=0;i<pad0;i++)cells.push('<span></span>');
+ for(let i=0;i<tot;i++){const ds2=addD(a,i);const dd=pd(ds2);const ps=dues[ds2];
+  const cls=[ds2===t?'td':'',ds2<t?'past':'',ps?(ps.every(x=>x.paid)?'pd':dayDiff(ds2,t)<0?'od':'du'):'',p.end&&ds2>=p.end?'stop':''].join(' ');
+  cells.push(`<span class="${cls}" title="${nd(ds2)}${ps?' · to\'lov '+ps.map(x=>fmt(x.amt,p.cur)+(x.paid?' (olindi)':'')).join(', '):''}">${dd.getDate()}${dd.getDate()===1||i===0?`<small>${MN[dd.getMonth()]}</small>`:''}</span>`)}
+ return `<div class="card cal sec"><div class="ph2" style="align-items:center;margin:0"><button class="sm ghost" data-act="calm" data-d="-1" ${m<=1?'disabled':''} aria-label="Oldingi oy">‹</button>
+  <div class="x" style="text-align:center"><b>${m}-oy</b> <span class="mut">${nd(a)} – ${nd(b)}</span></div>
+  <button class="sm ghost" data-act="calm" data-d="1" ${m>=eff(p)?'disabled':''} aria-label="Keyingi oy">›</button></div>
+  <div class="calg"><i>Du</i><i>Se</i><i>Ch</i><i>Pa</i><i>Ju</i><i>Sh</i><i>Ya</i>${cells.join('')}</div>
+  <div class="prog" style="margin-top:12px"><i style="width:${tot?passed/tot*100:0}%"></i></div>
+  <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+   <div class="stat"><div class="k">O'tdi</div><div class="v">${passed} / ${tot} kun</div></div>
+   <div class="stat"><div class="k">Qoldi</div><div class="v" style="color:${isCur&&left<=3?'var(--bad)':'inherit'}">${isCur||t<a?left+' kun':'tugagan'}</div></div>
+   <div class="stat"><div class="k">Kunlik narx</div><div class="v">${fmt(daily,p.cur)}</div></div>
+   <div class="stat"><div class="k">Bugungacha ishlangan</div><div class="v" style="color:var(--acc)">${fmt(daily*passed,p.cur)}</div></div></div>
+  <div class="mut legend"><span><b class="sw td"></b>bugun</span><span><b class="sw pd"></b>to'lov olingan</span><span><b class="sw du"></b>to'lov kutilmoqda</span><span><b class="sw od"></b>kechikkan</span></div></div>`}
+
 function projView(p){
  const tabs=T(p).tabs;if(!tabs.includes(tab))tab='moliya';
  const fn={moliya:tabMoliya,reja:tabReja,kontent:tabKontent,reklama:tabReklama,sotuv:tabSotuv,fayllar:tabFayllar,hisobot:tabHisobot}[tab];
  const [sc,st]=status(p);
  return `<div class="band top"><button class="ghost sm" data-act="home">← Barcha loyihalar</button><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sm" data-act="edit">Tahrirlash</button><button class="sm danger" data-act="del">${delArm===p.id?'Rostdan o\'chirilsinmi? Ha':'O\'chirish'}</button></div></div>
  <div class="band" style="padding-top:0"><div class="ph2" style="justify-content:space-between;align-items:flex-start">${avatar(p,1)}<span class="pill ${sc}">${esc(st)}</span></div><div style="margin-top:14px"><h1>${esc(p.name)}</h1><div class="mut" style="margin-top:6px">${esc(T(p).n)}${p.client?' · '+esc(p.client):''} · ${fmt(p.fee,p.cur)}/oy · ${isOpen(p)?`oylik, muddatsiz (${nd(p.start)} dan)`:`${months(p)} oy (${nd(p.start)} – ${nd(endDate(p))})`}${monthNow(p)?` · ${monthNow(p)}-oy tugashiga ${daysLeft(p,monthNow(p))} kun`:''}</div></div>
- <div class="tabs" role="tablist">${tabs.map(k=>`<button role="tab" class="${tab===k?'on':''}" data-act="tab" data-tab="${k}">${TABN[k]}</button>`).join('')}</div>${fn(p)}</div>`}
+ ${calCard(p)}<div class="tabs" role="tablist">${tabs.map(k=>`<button role="tab" class="${tab===k?'on':''}" data-act="tab" data-tab="${k}">${TABN[k]}</button>`).join('')}</div>${fn(p)}</div>`}
 
 function report(p,m){
  const tabs=T(p).tabs;const [a,b]=period(p,m);const ts=(p.plan||{})[m]||[];const done=ts.filter(t=>t.done),nd2=ts.filter(t=>!t.done);
@@ -425,7 +464,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(a==='eadd'){readForm();form.expenses.push({id:uid(),name:'',amt:'',kind:'oy',m:1});$('#ovl').innerHTML='';renderForm()}
  if(a==='edel'){readForm();const id=b.closest('.exr').dataset.e;form.expenses=form.expenses.filter(x=>x.id!==id);$('#ovl').innerHTML='';renderForm()}
  if(a==='filt'){filt=b.dataset.f;render()}
- if(a==='open'){view='proj';curId=b.dataset.p;tab='moliya';selM=curMonth(P(curId));render();scrollTo(0,0)}
+ if(a==='open'){calM=0;view='proj';curId=b.dataset.p;tab='moliya';selM=curMonth(P(curId));render();scrollTo(0,0)}
+ if(a==='calm'){const p=P(curId);const cur=calM||monthNow(p)||Math.max(1,startedTo(p,today()));calM=Math.max(1,Math.min(eff(p),cur+num(b.dataset.d)));render();return}
  if(a==='home'){view='home';render();scrollTo(0,0)}
  if(a==='gview'){view='exp';expM=today().slice(0,7);render();scrollTo(0,0)}
  if(a==='gm'){expM=shiftKey(expM,num(b.dataset.d));render()}
