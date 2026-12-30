@@ -1,7 +1,7 @@
 {
-  "name": "Nano Marketing — moliya paneli",
+  "name": "Nano Marketing — boshqaruv tizimi",
   "short_name": "Nano Marketing",
-  "description": "Nano Marketing loyihalari moliyasi: to'lovlar, xarajatlar, hisobotlar",
+  "description": "Nano Marketing boshqaruv tizimi: CRM, loyihalar, to'lovlar, xarajatlar, hisobotlar",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,8 +10,23 @@
   "theme_color": "#FFFFFF",
   "lang": "uz",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

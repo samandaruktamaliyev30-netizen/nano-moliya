@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Nano Marketing"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0B'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23FF713D'%3EN%3C/text%3E%3C/svg%3E">
-<title>Nano Marketing — moliya paneli</title>
+<title>Nano Marketing — boshqaruv tizimi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -122,6 +122,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 button[disabled]{opacity:.4;cursor:default}
 .card{box-shadow:0 1px 2px rgba(16,24,40,.04)}
 .dt{flex:none;width:44px;height:44px;border-radius:10px;background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--mut);line-height:1.1}.dt b{font:800 16px Montserrat,sans-serif;color:var(--ink)}
+.fid{color:var(--accx);display:flex;justify-content:center}
 .gli{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:10px;align-items:center}.gli .acts{display:flex;gap:6px}
 @media(max-width:600px){.gli{grid-template-columns:44px minmax(0,1fr) auto}.gli .acts{grid-column:2/-1;justify-content:flex-end}}
 .board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity;align-items:start}
@@ -281,7 +282,7 @@ button[disabled]{opacity:.4;cursor:default}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
 </head><body>
-<div id="app"><div class="lock"><div class="brand" style="justify-content:center"><span class="bm">N</span><span><b>Nano Marketing</b><small>Moliya paneli</small></span></div><p class="mut" style="margin-top:20px">Yuklanmoqda…</p></div></div>
+<div id="app"><div class="lock"><div class="brand" style="justify-content:center"><span class="bm">N</span><span><b>Nano Marketing</b><small>Boshqaruv tizimi</small></span></div><p class="mut" style="margin-top:20px">Yuklanmoqda…</p></div></div>
 <div id="ovl"></div>
 
 <script>
@@ -435,7 +436,7 @@ const ICON={
  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'};
 const ico=(k,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 const NAV=[['home','Bosh sahifa'],['crm','CRM'],['projects','Loyihalar'],['pays',"To'lovlar"],['exp','Xarajatlar'],['reports','Hisobotlar'],['settings','Sozlamalar']];
-const BRAND=`<div class="brand"><span class="bm">N${nyOn()?HAT:''}</span><span><b>Nano Marketing</b><small>Moliya paneli</small></span></div>`;
+const BRAND=`<div class="brand"><span class="bm">N${nyOn()?HAT:''}</span><span><b>Nano Marketing</b><small>Boshqaruv tizimi</small></span></div>`;
 let dashM=today().slice(0,7),payM=today().slice(0,7),repM=today().slice(0,7),pstat='act',psearch='';
 try{const v=localStorage.getItem('nm_view');if(v&&NAV.some(n=>n[0]===v))view=v}catch{}
 
@@ -554,6 +555,7 @@ function reportsView(){const r=monthReport(repM);
 /* ---- Sozlamalar ---- */
 function settingsView(){
  return head('Sozlamalar')+`<div class="g2">
+ <div class="card"><h3>Face ID bilan himoya</h3><p class="mut" style="font-size:14px">Yoqilsa, ilova har ochilganda va 2 daqiqadan ko'p yopiq turgandan keyin Face ID so'raydi. Telefon boshqa birovning qo'liga tushsa ham, ilovaga kira olmaydi.</p>${!bioSupported()?'<p class="mut">Bu qurilma Face ID / barmoq izini qo\'llamaydi.</p>':bioId()?'<span class="pill ok" style="margin-right:8px">Yoqilgan</span><button class="sm danger" data-act="biooff">O\'chirish</button>':'<button class="pri" data-act="bioon">Face ID\'ni yoqish</button>'}</div>
  <div class="card"><h3>Ko'rinish</h3><p class="mut" style="font-size:14px">Kun yoki tun rejimi. «Avto» telefoningiz sozlamasiga qarab o'zi almashadi.</p><div class="segm th">${[['light','☀︎ Kun'],['dark','☾ Tun'],['auto','Avto']].map(([k,n])=>`<button class="${themeGet()===k?'on':''}" data-act="themeset" data-t="${k}">${n}</button>`).join('')}</div></div>
  <div class="card"><h3>Hisobotlar</h3><p class="mut" style="font-size:14px">Oy bo'yicha umumiy moliyaviy hisobot.</p><button data-act="nav" data-v="reports">Hisobotlarni ochish</button></div>
  <form class="card" data-form="rate"><h3>Dollar kursi</h3><p class="mut" style="font-size:14px">So'mdagi summalar shu kurs bo'yicha dollarga aylantiriladi.</p><label for="rate">1$ = (so'm)</label><input id="rate" type="number" step="any" min="1" value="${RATE}"><button class="pri" style="margin-top:12px">Saqlash</button></form>
@@ -873,15 +875,33 @@ db={doc:docRef};
 assets={upload:file=>new Promise((res,rej)=>{if(!/^image\//.test(file.type))return rej({code:'unsupported_type'});const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{const s=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=240;c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,240,240);URL.revokeObjectURL(u);res({id:c.toDataURL('image/jpeg',.8)})};img.onerror=()=>rej({code:'bad'});img.src=u}),delete:async()=>{}};
 downloads={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/html'}));a.download=filename;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}};
 
-function loginView(msg){$('#app').innerHTML=`<div class="lock"><div class="brand" style="justify-content:center"><span class="bm">N${nyOn()?HAT:""}</span><span style="text-align:left"><b>Nano Marketing</b><small>Moliya paneli</small></span></div>
+function loginView(msg){$('#app').innerHTML=`<div class="lock"><div class="brand" style="justify-content:center"><span class="bm">N${nyOn()?HAT:""}</span><span style="text-align:left"><b>Nano Marketing</b><small>Boshqaruv tizimi</small></span></div>
  <form id="login" style="margin-top:18px;text-align:left"><h2 style="margin-bottom:4px">Kirish</h2><p class="mut" style="margin:0 0 16px;font-size:14px">Bu panel faqat egasi uchun.</p><label for="lp">Parol</label><input id="lp" type="password" autocomplete="current-password" required><button class="pri" style="width:100%;margin-top:12px">Kirish</button>${msg?`<p class="err">${esc(msg)}</p>`:''}</form></div>`;setTimeout(()=>$('#lp')?.focus(),50)}
 function logout(bad){PASS='';try{localStorage.removeItem('nm_pass')}catch{}loaded=false;loginView(bad?'Parol noto\'g\'ri':'')}
-async function loadAll(silent){if(!silent&&!loaded)$('#app').innerHTML='<div class="lock"><div class="brand" style="justify-content:center"><span class="bm">N'+(nyOn()?HAT:'')+'</span><span style="text-align:left"><b>Nano Marketing</b><small>Moliya paneli</small></span></div><p class="mut" style="margin-top:20px">Yuklanmoqda…</p></div>';
+async function loadAll(silent){if(!silent&&!loaded)$('#app').innerHTML='<div class="lock"><div class="brand" style="justify-content:center"><span class="bm">N'+(nyOn()?HAT:'')+'</span><span style="text-align:left"><b>Nano Marketing</b><small>Boshqaruv tizimi</small></span></div><p class="mut" style="margin-top:20px">Yuklanmoqda…</p></div>';
  const j=await api('load');projects=j.projects||[];gexp=j.gexp||[];leads=j.leads||[];leadKey=j.leadKey||'';if(j.rate)RATE=j.rate;loaded=true;render()}
-document.addEventListener('submit',async e=>{if(e.target.id!=='login')return;e.preventDefault();e.stopImmediatePropagation();PASS=$('#lp').value;try{await api('check');try{localStorage.setItem('nm_pass',PASS)}catch{}await loadAll()}catch(err){if(err?.code!=='auth')loginView('Serverga ulanib bo\'lmadi — internetni tekshiring')}},true);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&loaded&&!pending&&!form&&!dirty)loadAll(true).catch(()=>{})});
+document.addEventListener('submit',async e=>{if(e.target.id!=='login')return;e.preventDefault();e.stopImmediatePropagation();PASS=$('#lp').value;try{await api('check');try{localStorage.setItem('nm_pass',PASS)}catch{}await loadAll();if(bioSupported()&&!bioId())setTimeout(()=>{$('#ovl').innerHTML=`<div class="ov"><div class="modal" style="max-width:420px;text-align:center"><div class="fid"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 16V10a4 4 0 0 1 4-4h6M32 6h6a4 4 0 0 1 4 4v6M42 32v6a4 4 0 0 1-4 4h-6M16 42h-6a4 4 0 0 1-4-4v-6"/><path d="M17 18v3M31 18v3M24 18v8h-2M18 32c3 3 9 3 12 0"/></svg></div><h2 style="margin-top:10px">Face ID yoqilsinmi?</h2><p class="mut" style="font-size:14px">Telefon boshqa birovning qo'liga tushsa ham, ilovaga faqat sizning yuzingiz bilan kiriladi.</p><div class="act" style="justify-content:center"><button class="ghost" data-act="bioskip">Keyinroq</button><button class="pri" data-act="bioon">Face ID'ni yoqish</button></div></div></div>`},400)}catch(err){if(err?.code!=='auth')loginView('Serverga ulanib bo\'lmadi — internetni tekshiring')}},true);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&loaded&&!locked&&!pending&&!form&&!dirty)loadAll(true).catch(()=>{})});
 try{themeApply()}catch{}
-(async()=>{if(!PASS)return loginView();try{await loadAll()}catch(err){if(err?.code!=='auth')loginView('Serverga ulanib bo\'lmadi — internetni tekshiring')}})();
+/* ---------- Face ID qulfi (WebAuthn, faqat shu qurilmada) ---------- */
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
+const bioId=()=>{try{return localStorage.getItem('nm_bio')||''}catch{return ''}};
+const bioSupported=()=>!!(window.PublicKeyCredential&&navigator.credentials);
+let locked=false,hiddenAt=0;
+async function bioEnable(){try{const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Nano Marketing'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'Samandar',displayName:'Samandar — Nano Marketing'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},timeout:60000}});
+ localStorage.setItem('nm_bio',b64(c.rawId));toast('Face ID yoqildi');render()}catch(e){toast(e&&e.name==='NotAllowedError'?'Bekor qilindi':'Face ID yoqilmadi: bu qurilma qo\'llamaydi')}}
+function bioDisable(){try{localStorage.removeItem('nm_bio')}catch{}toast('Face ID o\'chirildi');render()}
+async function bioCheck(){await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:unb64(bioId())}],userVerification:'required',timeout:60000}})}
+function lockView(msg){locked=true;$('#ovl').innerHTML='';$('#app').innerHTML=`<div class="lock"><div class="brand" style="justify-content:center"><span class="bm">N${nyOn()?HAT:""}</span><span style="text-align:left"><b>Nano Marketing</b><small>Boshqaruv tizimi</small></span></div>
+ <div class="card" style="margin-top:18px"><div class="fid" aria-hidden="true"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 16V10a4 4 0 0 1 4-4h6M32 6h6a4 4 0 0 1 4 4v6M42 32v6a4 4 0 0 1-4 4h-6M16 42h-6a4 4 0 0 1-4-4v-6"/><path d="M17 18v3M31 18v3M24 18v8h-2M18 32c3 3 9 3 12 0"/></svg></div><h2 style="margin-top:10px">Ilova qulflangan</h2><p class="mut" style="font-size:14px;margin:6px 0 16px">Ochish uchun Face ID'dan o'ting.</p>
+ <button class="pri" style="width:100%" data-act="bioopen">Face ID bilan ochish</button>${msg?`<p class="err">${esc(msg)}</p>`:''}<button class="lnk" style="margin-top:14px" data-act="biopass">Parol bilan kirish</button></div></div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='bioopen'){try{await bioCheck();locked=false;if(loaded)render();else await loadAll()}catch(err){lockView(err&&err.name==='NotAllowedError'?'Face ID tasdiqlanmadi, qayta urinib ko\'ring':'Face ID ishlamadi — parol bilan kiring')}}
+ if(a==='biopass'){locked=false;PASS='';try{localStorage.removeItem('nm_pass')}catch{}loaded=false;loginView()}
+ if(a==='bioon'){$('#ovl').innerHTML='';bioEnable()}if(a==='bioskip')$('#ovl').innerHTML='';if(a==='biooff')bioDisable()},true);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')hiddenAt=Date.now();else if(bioId()&&PASS&&!locked&&hiddenAt&&Date.now()-hiddenAt>2*60*1000)lockView()});
+(async()=>{if(!PASS)return loginView();if(bioId()&&bioSupported())return lockView();try{await loadAll()}catch(err){if(err?.code!=='auth')loginView('Serverga ulanib bo\'lmadi — internetni tekshiring')}})();
 
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
