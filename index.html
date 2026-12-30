@@ -917,10 +917,10 @@ downloads={save:async({filename,data})=>{const a=document.createElement('a');a.h
 function loginView(msg){splashHide();$('#app').innerHTML=`<div class="lock"><div class="brand" style="justify-content:center"><span class="bm">N${nyOn()?HAT:""}</span><span style="text-align:left"><b>Nano Marketing</b><small>Boshqaruv tizimi</small></span></div>
  <form id="login" style="margin-top:18px;text-align:left"><h2 style="margin-bottom:4px">Kirish</h2><p class="mut" style="margin:0 0 16px;font-size:14px">Bu panel faqat egasi uchun.</p><label for="lp">Parol</label><input id="lp" type="password" autocomplete="current-password" required><button class="pri" style="width:100%;margin-top:12px">Kirish</button>${msg?`<p class="err">${esc(msg)}</p>`:''}</form></div>`;setTimeout(()=>$('#lp')?.focus(),50)}
 function logout(bad){PASS='';try{localStorage.removeItem('nm_pass');localStorage.removeItem('nm_cache')}catch{}loaded=false;loginView(bad?'Parol noto\'g\'ri':'')}
-/* ochilish ekrani: kamida 2,2 soniya ko'rinadi, ma'lumot kelguncha turadi */
+/* ochilish ekrani: kamida 4 soniya ko'rinadi, ma'lumot kelguncha turadi */
 const T0=Date.now();
 function splashShow(){const s=document.getElementById('splash');if(s)s.classList.remove('out')}
-function splashHide(){const s=document.getElementById('splash');if(!s||s.classList.contains('out'))return;setTimeout(()=>s.classList.add('out'),Math.max(0,2200-(Date.now()-T0)))}
+function splashHide(){const s=document.getElementById('splash');if(!s||s.classList.contains('out'))return;setTimeout(()=>s.classList.add('out'),Math.max(0,4000-(Date.now()-T0)))}
 /* oxirgi ma'lumot shu qurilmada saqlanadi: ilova darhol ochiladi, keyin internetdan yangilanadi */
 function cacheGet(){try{return JSON.parse(localStorage.getItem('nm_cache')||'null')}catch{return null}}
 function cacheSet(j){try{localStorage.setItem('nm_cache',JSON.stringify({projects:j.projects,gexp:j.gexp,rate:j.rate,leads:j.leads,leadKey:j.leadKey}))}catch{}}
